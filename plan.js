@@ -37,7 +37,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     "legs": [
       [
         "Squat",
-        "1 × 10-15"
+        "1 × 5-10"
       ],
       [
         "Hamstring Curl",
