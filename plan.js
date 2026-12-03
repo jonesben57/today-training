@@ -95,16 +95,16 @@ globalThis.TODAY_PLAN = /*PLAN*/{
   },
   "trainingDay": [
     {
-      "time": "5:45am",
+      "time": "6:00am",
       "title": "Snack"
     },
     {
-      "time": "6:00am",
+      "time": "6:30am",
       "title": "Track",
       "track": true
     },
     {
-      "time": "6:00am",
+      "time": "6:30am",
       "title": "Gym",
       "gym": true,
       "days": [
@@ -117,7 +117,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ]
     },
     {
-      "time": "6:00am",
+      "time": "7:30am",
       "title": "Swim",
       "detail": "1 hour easy",
       "days": [
@@ -126,7 +126,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ]
     },
     {
-      "time": "7:00am",
+      "time": "7:30am",
       "title": "Swim",
       "detail": "30 min easy",
       "days": [
@@ -136,7 +136,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ]
     },
     {
-      "time": "7:00am",
+      "time": "7:30am",
       "title": "Gym",
       "gym": true,
       "days": [
@@ -147,7 +147,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ]
     },
     {
-      "time": "8:00am",
+      "time": "8:30am",
       "title": "Breakfast"
     },
     {
