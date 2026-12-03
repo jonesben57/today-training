@@ -143,7 +143,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ]
     },
     {
-      "time": "7:00am",
+      "time": "6:00am",
       "title": "Track",
       "track": true
     },
