@@ -100,14 +100,6 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     },
     {
       "time": "6:00am",
-      "title": "Swim",
-      "days": [
-        "Wed",
-        "Sat"
-      ]
-    },
-    {
-      "time": "6:00am",
       "title": "Gym",
       "gym": true,
       "days": [
@@ -120,9 +112,12 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ]
     },
     {
-      "time": "7:00am",
-      "title": "Track",
-      "track": true
+      "time": "6:00am",
+      "title": "Swim",
+      "days": [
+        "Wed",
+        "Sat"
+      ]
     },
     {
       "time": "7:00am",
@@ -135,6 +130,22 @@ globalThis.TODAY_PLAN = /*PLAN*/{
         "Sat",
         "Sun"
       ]
+    },
+    {
+      "time": "7:00am",
+      "title": "Gym",
+      "gym": true,
+      "days": [
+        "Tue",
+        "Wed",
+        "Thu",
+        "Sat"
+      ]
+    },
+    {
+      "time": "7:00am",
+      "title": "Track",
+      "track": true
     },
     {
       "time": "8:00am",
