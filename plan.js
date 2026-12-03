@@ -100,6 +100,14 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     },
     {
       "time": "6:00am",
+      "title": "Swim",
+      "days": [
+        "Wed",
+        "Sat"
+      ]
+    },
+    {
+      "time": "6:00am",
       "title": "Gym",
       "gym": true
     },
