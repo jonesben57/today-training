@@ -14,7 +14,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "title": "Swim 1km"
     },
     "Thu": {
-      "title": "400x5 Run + Legs",
+      "title": "400x5 Run then Legs",
       "workout": "legs",
       "run": "84 s per 400 m (3:30/km) max heart rate"
     },
@@ -39,19 +39,19 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ],
       [
         "Hamstring Curl",
-        "4 × 10-15"
+        "4 × 10"
       ],
       [
         "Leg Extension",
-        "4 × 10-15"
+        "4 × 10"
       ],
       [
         "Glute Kickback",
-        "3 × 10-15"
+        "3 × 10"
       ],
       [
         "Standing Cable Hip abduction",
-        "4 × 10-15"
+        "4 × 10"
       ]
     ],
     "upper": [
@@ -73,15 +73,15 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ],
       [
         "Barbell Bicep Curl",
-        "2 × 10-15"
+        "2 × 10"
       ],
       [
         "Rear Delt Fly",
-        "2 × 10-15"
+        "2 × 10"
       ],
       [
         "Side Lateral Raise",
-        "3 × 10-15"
+        "3 × 10"
       ]
     ]
   },
