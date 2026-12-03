@@ -3,33 +3,31 @@ globalThis.TODAY_PLAN = /*PLAN*/{
   "timeZone": "Australia/Sydney",
   "week": {
     "Mon": {
-      "title": "Upper then Swim",
+      "title": "Upper then Swim 500m",
       "workout": "upper"
     },
     "Tue": {
-      "title": "Legs then Swim",
-      "workout": "legs"
+      "title": "400x5 Run",
+      "run": "84 s per 400 m (3:30/km) max heart rate"
     },
     "Wed": {
-      "title": "Rest"
+      "title": "Swim 1km"
     },
     "Thu": {
-      "title": "Upper then Run",
-      "workout": "upper",
-      "run": "84 s per 400 m (3:30/km)"
+      "title": "400x5 Run + Legs",
+      "workout": "legs",
+      "run": "84 s per 400 m (3:30/km) max heart rate"
     },
     "Fri": {
-      "title": "Lower then Swim",
-      "workout": "legs"
-    },
-    "Sat": {
-      "title": "Upper then Swim",
+      "title": "Upper then Swim 500m",
       "workout": "upper"
     },
+    "Sat": {
+      "title": "Swim 1km"
+    },
     "Sun": {
-      "title": "Run then Lower",
-      "workout": "legs",
-      "run": "84 s per 400 m (3:30/km)"
+      "title": "Legs then Swim 500m",
+      "workout": "legs"
     }
   },
   "trainingNote": "2 RIR · 2 min rest between sets",
