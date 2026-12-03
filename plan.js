@@ -104,13 +104,17 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "gym": true
     },
     {
+      "time": "After uni",
+      "title": "Track",
+      "track": true
+    },
+    {
       "time": "Then",
       "title": "Swim",
       "detail": "30 min easy",
       "days": [
         "Mon",
         "Wed",
-        "Thu",
         "Fri",
         "Sat",
         "Sun"
@@ -145,11 +149,6 @@ globalThis.TODAY_PLAN = /*PLAN*/{
         "Thu",
         "Fri"
       ]
-    },
-    {
-      "time": "After uni",
-      "title": "Track",
-      "track": true
     },
     {
       "time": "7pm–8pm",
