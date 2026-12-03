@@ -104,7 +104,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "gym": true
     },
     {
-      "time": "After uni",
+      "time": "Then",
       "title": "Track",
       "track": true
     },
