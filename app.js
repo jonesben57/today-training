@@ -100,7 +100,12 @@ if (!PLAN) throw new Error("plan.js didn't load");
   function buildDay(now, plan) {
     const date = calendarDate(now, plan.timeZone);
     const today = plan.week[DAY_KEYS[date.weekday]] || { title: "Rest" };
-    const isRest = !today.workout && !today.run;
+    // A swim-only day is a training day too: a Swim line on the training day that names
+    // this weekday makes it one, even with no gym and no track.
+    const weekday = DAY_KEYS[date.weekday];
+    const swimOnly = !today.workout && !today.run &&
+      plan.trainingDay.some((e) => /swim/i.test(e.title) && e.days && e.days.includes(weekday));
+    const isRest = !today.workout && !today.run && !swimOnly;
 
     const usedIds = new Set();
     const uniqueId = (base) => {
@@ -149,7 +154,7 @@ if (!PLAN) throw new Error("plan.js didn't load");
       weekday: DAY_KEYS[date.weekday],
       dateLabel: `${DAY_NAMES[date.weekday]} ${date.day} ${MONTH_NAMES[date.month - 1]}`,
       title: today.title,
-      note: isRest ? "" : plan.trainingNote || "",
+      note: isRest || swimOnly ? "" : plan.trainingNote || "",      // the note is about gym sets, so a swim-only day has none
       items,
     };
   }

@@ -36,7 +36,9 @@ const FIRST_WEEK = [
 for (const [date, weekday, label] of FIRST_WEEK) {
   test(`${label} shows ${weekday}'s session from 00:00 to 23:59:59.999`, () => {
     const plan = PLAN.week[weekday];
-    const isRest = !plan.workout && !plan.run;
+    const swimOnly = !plan.workout && !plan.run &&
+      PLAN.trainingDay.some((e) => /swim/i.test(e.title) && e.days && e.days.includes(weekday));
+    const isRest = !plan.workout && !plan.run && !swimOnly;
     const timeline = (isRest ? PLAN.restDay : PLAN.trainingDay)
       .filter((e) => !e.days || e.days.includes(weekday))
       .filter((e) => (!e.gym || plan.workout) && (!e.track || plan.run));
@@ -47,7 +49,7 @@ for (const [date, weekday, label] of FIRST_WEEK) {
       assert.equal(day.weekday, weekday);
       assert.equal(day.dateLabel, label);
       assert.equal(day.title, plan.title);
-      assert.equal(day.note, isRest ? "" : PLAN.trainingNote);
+      assert.equal(day.note, isRest || swimOnly ? "" : PLAN.trainingNote);
       assert.deepEqual(day.items.map((i) => i.time), timeline.map((e) => e.time));
 
       const gym = day.items.find((i) => i.children);
@@ -428,4 +430,23 @@ test("plan.js is plain data: strict JSON between the markers, the same plan the 
   const sw = read("sw.js");
   assert.match(sw, /const APP_FILES = \[[\s\S]*"plan\.js"[\s\S]*\];/, "plan.js is saved for offline use");
   assert.match(sw, /for \(const file of \[[^\]]*"plan\.js"/, "plan.js gets a fingerprint like app.js");
+});
+
+test("a swim-only day is a training day: its Swim line shows, with no gym and no sets note", () => {
+  const plan = {
+    ...PLAN,
+    week: { ...PLAN.week, Wed: { title: "Swim 1km" }, Thu: { title: "Rest" } },
+    trainingDay: [
+      { time: "6:30am", title: "Gym", gym: true },
+      { time: "7:30am", title: "Swim", detail: "1 hour easy", days: ["Wed"] },
+      { time: "8:30am", title: "Breakfast" },
+    ],
+    restDay: [{ time: "8am", title: "Breakfast" }],
+  };
+  const wed = dayAt("2026-12-02T12:00:00+11:00", plan);
+  assert.deepEqual(wed.items.map((i) => i.title), ["Swim", "Breakfast"]);
+  assert.equal(wed.items[0].detail, "1 hour easy");
+  assert.equal(wed.note, "");
+  const thu = dayAt("2026-12-03T12:00:00+11:00", plan);
+  assert.deepEqual(thu.items.map((i) => i.time), ["8am"]);
 });

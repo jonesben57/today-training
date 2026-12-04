@@ -21,7 +21,7 @@ To edit it by hand: the part between the `/*PLAN*/` and `/*END*/` markers is str
 | Field | What it does |
 | --- | --- |
 | `timeZone` | "Today" is worked out in this zone. `null` follows the phone's own setting. |
-| `week` | `Mon`…`Sun`, each `{ "title", "workout", "run" }`. `title` is the big heading. `workout` names a gym list in `workouts` (leave it out for no gym). `run` is the pace for the after-uni track session (leave it out for no track). A day with neither is a rest day. |
+| `week` | `Mon`…`Sun`, each `{ "title", "workout", "run" }`. `title` is the big heading. `workout` names a gym list in `workouts` (leave it out for no gym). `run` is the pace for the after-uni track session (leave it out for no track). A day with neither is a rest day, unless a Swim line in `trainingDay` names that day in its `days`: then it is a swim-only training day. |
 | `trainingNote` | The line under the heading on training days. |
 | `workouts` | Gym lists by name. Each exercise is `["name", "sets × reps"]`. |
 | `track` | 400 m repeats: `distance`, `rest`, `firstWeek` (the Monday the count starts, `YYYY-MM-DD`), `startRepeats` (that first week), `addPerWeek` (added each Monday after) and `maxRepeats` (the cap). |
