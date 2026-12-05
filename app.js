@@ -82,6 +82,24 @@ if (!PLAN) throw new Error("plan.js didn't load");
     return Math.min(track.maxRepeats, repeats);
   }
 
+  // The steady run on a date: startKm in startMinutes in the first week, then addKm further and
+  // addMinutes longer each Monday after, until the distance reaches endKm. Both stay there.
+  // Worked in whole metres and seconds, so 5 + 0.4 + 0.4 can never come out as 5.800000001.
+  function steadyTarget(dateKey, steady) {
+    const startM = Math.round(steady.startKm * 1000);
+    const addM = Math.round(steady.addKm * 1000);
+    const endM = Math.max(startM, Math.round(steady.endKm * 1000));
+    const stepsToEnd = addM > 0 ? Math.ceil((endM - startM) / addM) : 0;
+    const weeks = Math.floor((dayNumberOfKey(dateKey) - dayNumberOfKey(steady.firstWeek)) / 7);
+    const steps = Math.min(stepsToEnd, Math.max(0, weeks));
+    const meters = Math.min(endM, startM + steps * addM);
+    const seconds = Math.round((steady.startMinutes + steps * steady.addMinutes) * 60);
+    return { meters, seconds, paceSeconds: meters > 0 ? Math.round(seconds / (meters / 1000)) : 0 };
+  }
+
+  const clockText = (seconds) => `${Math.floor(seconds / 60)}:${pad2(seconds % 60)}`;          // 1860 → "31:00"
+  const kmText = (meters) => (meters % 1000 === 0 ? (meters / 1000).toFixed(1) : String(meters / 1000)); // 5000 → "5.0", 5400 → "5.4"
+
   // How long to wait before looking at the date again: just past the next midnight,
   // or one minute, whichever comes first.
   function msUntilNextCheck(now, timeZone) {
@@ -100,12 +118,15 @@ if (!PLAN) throw new Error("plan.js didn't load");
   function buildDay(now, plan) {
     const date = calendarDate(now, plan.timeZone);
     const today = plan.week[DAY_KEYS[date.weekday]] || { title: "Rest" };
+    // Two kinds of run: lap sessions (a day with a `run` pace) and the steady run (a day marked `steady`).
+    const steadyDay = today.steady === true && Boolean(plan.steady);
+    const lapDay = Boolean(today.run) && !steadyDay;
     // A swim-only day is a training day too: a Swim line on the training day that names
     // this weekday makes it one, even with no gym and no track.
     const weekday = DAY_KEYS[date.weekday];
-    const swimOnly = !today.workout && !today.run &&
+    const swimOnly = !today.workout && !lapDay && !steadyDay &&
       plan.trainingDay.some((e) => /swim/i.test(e.title) && e.days && e.days.includes(weekday));
-    const isRest = !today.workout && !today.run && !swimOnly;
+    const isRest = !today.workout && !lapDay && !steadyDay && !swimOnly;
 
     const usedIds = new Set();
     const uniqueId = (base) => {
@@ -119,7 +140,8 @@ if (!PLAN) throw new Error("plan.js didn't load");
     for (const entry of isRest ? plan.restDay : plan.trainingDay) {
       if (entry.days && !entry.days.includes(DAY_KEYS[date.weekday])) continue;
       if (entry.gym && !today.workout) continue;
-      if (entry.track && !today.run) continue;
+      if (entry.track && !lapDay) continue;
+      if (entry.steady && !steadyDay) continue;
 
       const item = {
         id: uniqueId(slug(entry.title)),
@@ -144,6 +166,14 @@ if (!PLAN) throw new Error("plan.js didn't load");
         item.track = { label: entry.title, repeats, distance: track.distance };
         item.title = trackTitle(item, repeats);
         item.detail = [today.run, track.rest].filter(Boolean).join(" · ");
+      }
+
+      if (entry.steady) {
+        // "Run · 5.4 km in 31:00" with "5:44/km · zone 2/3" under it: this week's own target, no laps.
+        const target = steadyTarget(date.key, plan.steady);
+        item.steady = target;
+        item.title = `${entry.title} · ${kmText(target.meters)} km in ${clockText(target.seconds)}`;
+        item.detail = [`${clockText(target.paceSeconds)}/km`, plan.steady.note, entry.detail].filter(Boolean).join(" · ");
       }
 
       items.push(item);
@@ -611,7 +641,7 @@ if (!PLAN) throw new Error("plan.js didn't load");
 
   const api = {
     PLAN, STORE_PREFIX, wallClock, calendarDate, trackRepeats, msUntilNextCheck,
-    buildDay, tickState, progressOf, toggle, createStore, memoryStorage,
+    steadyTarget, buildDay, tickState, progressOf, toggle, createStore, memoryStorage,
     summarize, logEntries, trackTitle, clampLaps, LOG_PREFIX,
   };
   if (typeof module === "object" && module.exports) module.exports = api; // for the tests

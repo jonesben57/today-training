@@ -36,12 +36,14 @@ const FIRST_WEEK = [
 for (const [date, weekday, label] of FIRST_WEEK) {
   test(`${label} shows ${weekday}'s session from 00:00 to 23:59:59.999`, () => {
     const plan = PLAN.week[weekday];
-    const swimOnly = !plan.workout && !plan.run &&
+    const steadyDay = plan.steady === true && Boolean(PLAN.steady);
+    const lapDay = Boolean(plan.run) && !steadyDay;
+    const swimOnly = !plan.workout && !lapDay && !steadyDay &&
       PLAN.trainingDay.some((e) => /swim/i.test(e.title) && e.days && e.days.includes(weekday));
-    const isRest = !plan.workout && !plan.run && !swimOnly;
+    const isRest = !plan.workout && !lapDay && !steadyDay && !swimOnly;
     const timeline = (isRest ? PLAN.restDay : PLAN.trainingDay)
       .filter((e) => !e.days || e.days.includes(weekday))
-      .filter((e) => (!e.gym || plan.workout) && (!e.track || plan.run));
+      .filter((e) => (!e.gym || plan.workout) && (!e.track || lapDay) && (!e.steady || steadyDay));
 
     for (const clock of ["00:00:00.000", "05:45:00.000", "12:00:00.000", "23:59:59.999"]) {
       const day = dayAt(`${date}T${clock}+11:00`);
@@ -57,8 +59,10 @@ for (const [date, weekday, label] of FIRST_WEEK) {
       else assert.equal(gym, undefined);
 
       const track = day.items.find((i) => i.title.startsWith(`${trackEntry.title} · `));
-      assert.equal(Boolean(track), Boolean(plan.run), "track only on run days");
-      if (track) assert.equal(track.detail, `${plan.run} · ${PLAN.track.rest}`);
+      assert.equal(Boolean(track), lapDay, "track only on lap days");
+      assert.equal(day.items.some((i) => i.steady), steadyDay, "the steady run only on steady-run days");
+      if (steadyDay) assert.equal(day.items.some((i) => i.track), false, "no laps on a steady-run day");
+      if (track) assert.equal(track.detail, [plan.run, PLAN.track.rest].filter(Boolean).join(" · ")); // as app.js builds it: an empty rest adds nothing
     }
   });
 }
@@ -223,6 +227,91 @@ test("the track line shows the repeats for that date", () => {
   const repeats = app.trackRepeats("2026-11-30", PLAN.track);
   const track = day.items.find((i) => i.title.startsWith(`${trackEntry.title} · `));
   assert.equal(track.title, `${trackEntry.title} · ${repeats} × ${PLAN.track.distance}`);
+});
+
+/* ---------------------------------------------------------- steady run -- */
+
+// Ben's steady run (5 Dec 2026): 5.0 km in 30:00 in the week of Mon 7 Dec 2026, then +400 m and
+// +1 minute each week, ending at 7.0 km in 35:00 in week 6 and staying there.
+const STEADY = { firstWeek: "2026-12-07", startKm: 5, startMinutes: 30, addKm: 0.4, addMinutes: 1, endKm: 7, note: "zone 2/3" };
+const STEADY_PLAN = {
+  ...PLAN,
+  week: { ...PLAN.week, Tue: { title: "Laps", run: "90 s per 400 m" }, Thu: { title: "Steady run", steady: true } },
+  steady: STEADY,
+  trainingDay: [
+    { time: "6:30am", title: "Track", track: true },
+    { time: "6:30am", title: "Run", steady: true },
+    { time: "8:30am", title: "Breakfast" },
+  ],
+};
+
+test("the steady run grows week by week, then stays at its end distance and time", () => {
+  const expected = [
+    ["2026-12-07", 5000, 1800], // week 1, its Monday
+    ["2026-12-10", 5000, 1800], // week 1, Thursday
+    ["2026-12-13", 5000, 1800], // week 1, Sunday
+    ["2026-12-14", 5400, 1860], // week 2 starts on Monday
+    ["2026-12-17", 5400, 1860],
+    ["2026-12-24", 5800, 1920],
+    ["2026-12-31", 6200, 1980],
+    ["2027-01-07", 6600, 2040],
+    ["2027-01-14", 7000, 2100], // week 6: the end
+    ["2027-01-21", 7000, 2100], // and it stays there
+    ["2027-12-30", 7000, 2100],
+    ["2026-12-03", 5000, 1800], // before the first week: the start
+  ];
+  for (const [date, meters, seconds] of expected) {
+    const target = app.steadyTarget(date, STEADY);
+    assert.deepEqual([target.meters, target.seconds], [meters, seconds], date);
+  }
+  assert.equal(app.steadyTarget("2026-12-17", STEADY).paceSeconds, 344, "5.4 km in 31:00 is 5:44/km");
+  // No weekly step: it never moves. An end below the start: it stays at the start.
+  assert.equal(app.steadyTarget("2027-06-01", { ...STEADY, addKm: 0 }).meters, 5000);
+  assert.equal(app.steadyTarget("2027-06-01", { ...STEADY, addKm: 0 }).seconds, 1800);
+  assert.equal(app.steadyTarget("2027-06-01", { ...STEADY, endKm: 3 }).meters, 5000);
+});
+
+test("a steady-run day shows that week's target, with no laps; a lap day is unchanged", () => {
+  const shown = [
+    ["2026-12-10", "Run · 5.0 km in 30:00", "6:00/km · zone 2/3"],
+    ["2026-12-17", "Run · 5.4 km in 31:00", "5:44/km · zone 2/3"],
+    ["2026-12-24", "Run · 5.8 km in 32:00", "5:31/km · zone 2/3"],
+    ["2026-12-31", "Run · 6.2 km in 33:00", "5:19/km · zone 2/3"],
+    ["2027-01-07", "Run · 6.6 km in 34:00", "5:09/km · zone 2/3"],
+    ["2027-01-14", "Run · 7.0 km in 35:00", "5:00/km · zone 2/3"],
+    ["2027-01-21", "Run · 7.0 km in 35:00", "5:00/km · zone 2/3"],
+  ];
+  for (const [date, title, detail] of shown) {
+    const thu = dayAt(`${date}T12:00:00+11:00`, STEADY_PLAN);
+    assert.deepEqual(thu.items.map((i) => i.title), [title, "Breakfast"], date);
+    assert.equal(thu.items[0].detail, detail, date);
+    assert.equal(thu.items.some((i) => i.track), false, "no lap buttons");
+    assert.doesNotMatch(thu.items[0].title, /×/, "no × 400 m");
+    assert.equal("laps" in app.summarize(thu, new Set(), null), false, "the log keeps no laps for it");
+  }
+  const tue = dayAt("2026-12-15T12:00:00+11:00", STEADY_PLAN);
+  assert.equal(tue.items[0].title, `Track · ${app.trackRepeats("2026-12-15", PLAN.track)} × ${PLAN.track.distance}`);
+  assert.ok(tue.items[0].track, "Tuesday keeps its lap buttons");
+  assert.equal(tue.items.some((i) => i.steady), false);
+});
+
+test("the real plan: Thursday is the steady run with this week's target, Tuesday is laps", () => {
+  const thu = dayAt("2026-12-17T12:00:00+11:00");
+  const run = thu.items.find((i) => i.steady);
+  assert.equal(run.title, "Run · 5.4 km in 31:00");
+  assert.equal(run.detail, "5:44/km · zone 2/3");
+  assert.equal(thu.items.some((i) => i.track), false);
+  const tue = dayAt("2026-12-15T12:00:00+11:00");
+  assert.ok(tue.items.find((i) => i.track), "Tuesday keeps its laps");
+  assert.equal(tue.items.some((i) => i.steady), false);
+});
+
+test("a steady-run day with nothing else is still a training day; without the steady block it is ignored", () => {
+  const thu = dayAt("2026-12-10T12:00:00+11:00", STEADY_PLAN);
+  assert.equal(thu.note, PLAN.trainingNote);
+  const { steady: _gone, ...noBlock } = STEADY_PLAN;
+  const rest = dayAt("2026-12-10T12:00:00+11:00", { ...noBlock, restDay: [{ time: "8am", title: "Breakfast" }] });
+  assert.deepEqual(rest.items.map((i) => i.title), ["Breakfast"]);
 });
 
 /* --------------------------------------------------------------- ticks -- */

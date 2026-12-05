@@ -19,6 +19,11 @@ test("week: all seven days, each with a title; workouts it names exist", () => {
     assert.ok(isText(plan.title), `${day} needs a title`);
     if ("workout" in plan) assert.ok(Array.isArray(PLAN.workouts[plan.workout]), `${day}: no workout called "${plan.workout}"`);
     if ("run" in plan) assert.ok(isText(plan.run), `${day}: run must be text`);
+    if ("steady" in plan) {
+      assert.equal(plan.steady, true, `${day}: steady is true or left out`);
+      assert.ok(PLAN.steady, `${day}: a steady-run day needs the steady block`);
+      assert.ok(PLAN.trainingDay.some((item) => item.steady && (!item.days || item.days.includes(day))), `${day}: no steady-run line in trainingDay shows that day`);
+    }
   }
   assert.equal(typeof PLAN.trainingNote, "string");
 });
@@ -45,12 +50,25 @@ test("track: whole numbers that make sense and a real start date", () => {
   assert.ok(t.maxRepeats >= t.startRepeats, "maxRepeats is at least startRepeats");
 });
 
+test("steady run: a real start date and numbers that make sense", () => {
+  const s = PLAN.steady;
+  if (s === undefined) return; // a plan with no steady run is fine
+  assert.match(s.firstWeek, /^\d{4}-\d{2}-\d{2}$/, "firstWeek is YYYY-MM-DD");
+  const [y, m, d] = s.firstWeek.split("-").map(Number);
+  assert.equal(new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10), s.firstWeek, "firstWeek is a real date");
+  for (const key of ["startKm", "startMinutes", "addKm", "addMinutes", "endKm"]) assert.ok(Number.isFinite(s[key]) && s[key] >= 0, `${key} is a number`);
+  assert.ok(s.startKm > 0 && s.startMinutes > 0, "the first week has a distance and a time");
+  assert.ok(s.endKm >= s.startKm, "endKm is at least startKm");
+  if ("note" in s) assert.equal(typeof s.note, "string");
+});
+
 test("timelines: every item has a time and a title; days are real weekdays", () => {
   for (const name of ["trainingDay", "restDay"]) {
     assert.ok(Array.isArray(PLAN[name]), `${name} is a list`);
     for (const item of PLAN[name]) {
       assert.ok(isText(item.time) && isText(item.title), `${name}: each item needs a time and a title`);
       if ("detail" in item) assert.equal(typeof item.detail, "string", `${name}: detail is text`);
+      if ("steady" in item) assert.equal(item.steady, true, `${name} › ${item.title}: steady is true or left out`);
       if ("days" in item) {
         assert.ok(Array.isArray(item.days) && item.days.length, `${name} › ${item.title}: days is a list`);
         for (const day of item.days) assert.ok(DAYS.includes(day), `${name} › ${item.title}: "${day}" isn't Mon…Sun`);

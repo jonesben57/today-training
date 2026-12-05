@@ -7,23 +7,23 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "workout": "upper"
     },
     "Tue": {
-      "title": "400x5 Run",
-      "run": "72 s per 400 m (3:00/km) max heart rate"
+      "title": "Race-pace laps",
+      "run": "90 s per 400 m (3:45/km) · 60 s rest · stop when a lap passes 93 s"
     },
     "Wed": {
       "title": "Swim 1km"
     },
     "Thu": {
-      "title": "Run then Legs",
+      "title": "Steady run then Legs",
       "workout": "legs",
-      "run": "3.2km run nonstop + 400m per week"
+      "steady": true
     },
     "Fri": {
       "title": "Upper then Swim 500m",
       "workout": "upper"
     },
     "Sat": {
-      "title": "Swim 1km"
+      "title": "Rest or easy 1km swim"
     },
     "Sun": {
       "title": "Legs then Swim 500m",
@@ -91,11 +91,20 @@ globalThis.TODAY_PLAN = /*PLAN*/{
   },
   "track": {
     "distance": "400 m",
-    "rest": "60 s rest",
-    "firstWeek": "2026-11-23",
-    "startRepeats": 5,
+    "rest": "",
+    "firstWeek": "2026-12-07",
+    "startRepeats": 8,
     "addPerWeek": 1,
     "maxRepeats": 13
+  },
+  "steady": {
+    "firstWeek": "2026-12-07",
+    "startKm": 5,
+    "startMinutes": 30,
+    "addKm": 0.4,
+    "addMinutes": 1,
+    "endKm": 7,
+    "note": "zone 2/3"
   },
   "trainingDay": [
     {
@@ -103,9 +112,30 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "title": "Snack"
     },
     {
+      "time": "6:10am",
+      "title": "Warm-up",
+      "detail": "10 min easy jog · 5 min moving stretches · 3–4 build-up runs",
+      "days": [
+        "Tue"
+      ]
+    },
+    {
+      "time": "6:20am",
+      "title": "Warm-up",
+      "detail": "5–10 min easy jog, or the full 20 min",
+      "days": [
+        "Thu"
+      ]
+    },
+    {
       "time": "6:30am",
       "title": "Track",
       "track": true
+    },
+    {
+      "time": "6:30am",
+      "title": "Run",
+      "steady": true
     },
     {
       "time": "6:30am",
@@ -125,8 +155,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "title": "Swim",
       "detail": "1 hour easy",
       "days": [
-        "Wed",
-        "Sat"
+        "Wed"
       ]
     },
     {
