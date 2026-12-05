@@ -56,6 +56,10 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       [
         "Standing Cable Hip abduction",
         "3 × 10"
+      ],
+      [
+        "calf raises",
+        "4 × 10"
       ]
     ],
     "upper": [
