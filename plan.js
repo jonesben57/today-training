@@ -35,7 +35,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     "legs": [
       [
         "Squat",
-        "2 × 8"
+        "4 × 8"
       ],
       [
         "Barbell Hip Thrust",
@@ -47,7 +47,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ],
       [
         "Leg Extension",
-        "4 × 10"
+        "3 × 10"
       ],
       [
         "Glute Kickback",
