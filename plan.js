@@ -14,9 +14,9 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "title": "Swim 1km"
     },
     "Thu": {
-      "title": "400x5 Run then Legs",
+      "title": "Run then Legs",
       "workout": "legs",
-      "run": "84 s per 400 m (3:30/km) max heart rate"
+      "run": "3.2km run nonstop + 400m per week"
     },
     "Fri": {
       "title": "Upper then Swim 500m",
