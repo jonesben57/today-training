@@ -91,7 +91,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
   },
   "track": {
     "distance": "400 m",
-    "rest": "",
+    "rest": "60s",
     "firstWeek": "2026-12-07",
     "startRepeats": 8,
     "addPerWeek": 1,
