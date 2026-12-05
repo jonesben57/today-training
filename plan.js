@@ -8,7 +8,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     },
     "Tue": {
       "title": "400x5 Run",
-      "run": "84 s per 400 m (3:00/km) max heart rate"
+      "run": "72 s per 400 m (3:00/km) max heart rate"
     },
     "Wed": {
       "title": "Swim 1km"
