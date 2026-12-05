@@ -80,6 +80,10 @@ globalThis.TODAY_PLAN = /*PLAN*/{
         "3 × 5-10"
       ],
       [
+        "overhead tricep extension",
+        "3 × 10"
+      ],
+      [
         "Side Lateral Raise",
         "4 × 10"
       ],
