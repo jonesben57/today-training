@@ -51,11 +51,11 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ],
       [
         "Glute Kickback",
-        "4 × 10"
+        "2 × 10"
       ],
       [
         "Standing Cable Hip abduction",
-        "3 × 10"
+        "4 × 10"
       ],
       [
         "calf raises",
