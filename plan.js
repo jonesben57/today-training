@@ -60,11 +60,15 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     ],
     "upper": [
       [
+        "Incline Dumbbell Bench",
+        "3 × 5-10"
+      ],
+      [
         "Overhand Lat Pulldown",
         "3 × 5-10"
       ],
       [
-        "Incline Dumbbell Bench",
+        "Dips",
         "3 × 5-10"
       ],
       [
@@ -72,8 +76,8 @@ globalThis.TODAY_PLAN = /*PLAN*/{
         "3 × 5-10"
       ],
       [
-        "Dips",
-        "3 × 5-10"
+        "Side Lateral Raise",
+        "3 × 10"
       ],
       [
         "Barbell Bicep Curl",
@@ -82,10 +86,6 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       [
         "Rear Delt Fly",
         "2 × 10"
-      ],
-      [
-        "Side Lateral Raise",
-        "3 × 10"
       ]
     ]
   },
