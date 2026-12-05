@@ -42,11 +42,11 @@ globalThis.TODAY_PLAN = /*PLAN*/{
         "3 × 10"
       ],
       [
-        "Leg Extension",
+        "Hamstring Curl",
         "4 × 10"
       ],
       [
-        "Hamstring Curl",
+        "Leg Extension",
         "4 × 10"
       ],
       [
