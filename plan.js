@@ -8,7 +8,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     },
     "Tue": {
       "title": "Race-pace laps",
-      "run": "90 s per 400 m (3:45/km) · 60 s rest · stop when a lap passes 93 s"
+      "run": "90 s per 400 m (3:45/km) · 60 s rest · stop when a lap passes 95 s"
     },
     "Wed": {
       "title": "Swim 1km"
