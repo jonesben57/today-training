@@ -99,11 +99,11 @@ globalThis.TODAY_PLAN = /*PLAN*/{
   },
   "steady": {
     "firstWeek": "2026-12-07",
-    "startKm": 3.2,
-    "startMinutes": 20,
-    "addKm": 0.4,
-    "addMinutes": 1,
-    "endKm": 7,
+    "startKm": 5,
+    "startMinutes": 30,
+    "addKm": 0,
+    "addMinutes": 0,
+    "endKm": 5,
     "note": "zone 3"
   },
   "trainingDay": [
