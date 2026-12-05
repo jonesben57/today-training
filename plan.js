@@ -69,11 +69,11 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ],
       [
         "Overhand Lat Pulldown",
-        "3 × 5-10"
+        "4 × 5-10"
       ],
       [
         "Dips",
-        "3 × 5-10"
+        "4 × 5-10"
       ],
       [
         "Chest-Supported Row",
@@ -81,15 +81,15 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       ],
       [
         "Side Lateral Raise",
-        "3 × 10"
+        "4 × 10"
       ],
       [
         "Barbell Bicep Curl",
-        "2 × 10"
+        "3 × 10"
       ],
       [
         "Rear Delt Fly",
-        "2 × 10"
+        "3 × 10"
       ]
     ]
   },
