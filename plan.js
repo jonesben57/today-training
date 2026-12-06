@@ -11,19 +11,20 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "run": "90 s per 100 m · 60 s rest · stop when a lap passes 95 s"
     },
     "Wed": {
-      "title": "Swim 1km"
+      "title": "Swim 1km",
+      "steady": true
     },
     "Thu": {
-      "title": "Legs then 1km swim",
-      "workout": "legs",
-      "steady": true
+      "title": "Legs then 500m swim",
+      "workout": "legs"
     },
     "Fri": {
       "title": "Upper then Swim 500m",
       "workout": "upper"
     },
     "Sat": {
-      "title": "Rest or easy 1km swim"
+      "title": "Rest or easy 1km swim",
+      "steady": true
     },
     "Sun": {
       "title": "Legs then Swim 500m",
