@@ -28,6 +28,7 @@ To edit it by hand: the part between the `/*PLAN*/` and `/*END*/` markers is str
 | `steady` | The steady run, which grows each week: `firstWeek` (the Monday it starts, `YYYY-MM-DD`), `startKm` in `startMinutes` (that first week), `addKm` and `addMinutes` (added each Monday after), `endKm` (once the distance reaches it, distance and time both stop growing) and `note` (shown after the pace, e.g. "zone 2/3"). `"pool": true` means it is swum in the pool: the pace under it is then per 100 m, not per km. Leave the whole block out for no steady run. |
 | `trainingDay` | The training-day timeline, top to bottom. Each item is `{ "time", "title" }` plus optionally `"detail"`, `"gym": true` (the day's exercises go under it), `"track": true` (only on days with a `run`; shows as "Track · 6 × 400 m"), `"steady": true` (only on steady-run days; shows as "Run · 5.4 km in 31:00" with the pace per km under it) or `"days": ["Mon", …]` (only on those days; leave it out for every day). |
 | `restDay` | The rest-day timeline, with the same rules. |
+| `mode`, `other` | Frank's Running and Swimming plans. The set in use (`week`, `track`, `steady`, `trainingDay`) sits in the keys above; the one not in use waits in `other`, and `mode` (`"run"` or `"swim"`) names the one in use. The app itself reads neither. Leave both out for a single plan. |
 
 Then:
 

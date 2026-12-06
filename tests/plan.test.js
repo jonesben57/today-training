@@ -77,6 +77,16 @@ test("timelines: every item has a time and a title; days are real weekdays", () 
   }
 });
 
+test("mode and other (Frank's Running and Swimming plans): the set not in use draws too", () => {
+  if ("mode" in PLAN) assert.ok(["run", "swim"].includes(PLAN.mode), "mode is run or swim");
+  if (!("other" in PLAN)) return; // a single plan is fine
+  const { steady: _gone, ...shared } = PLAN;
+  const swapped = { ...shared, ...PLAN.other };
+  assert.deepEqual(Object.keys(swapped.week).sort(), [...DAYS].sort());
+  const monday = Date.parse("2026-11-23T12:00:00+11:00");
+  for (let i = 0; i < 7; i++) assert.ok(isText(app.buildDay(new Date(monday + i * 86400000), swapped).title));
+});
+
 test("every day of a whole week draws without errors, with unique ids", () => {
   const monday = Date.parse("2026-11-23T12:00:00+11:00");
   for (let i = 0; i < 7; i++) {
