@@ -120,7 +120,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     {
       "time": "6:10am",
       "title": "Warm-up",
-      "detail": "10 min easy jog · 5 min moving stretches · 3–4 build-up runs",
+      "detail": "10 min easy swim · 3–4 build-up lengths",
       "days": [
         "Tue"
       ]
@@ -128,7 +128,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     {
       "time": "6:20am",
       "title": "Warm-up",
-      "detail": "5–10 min easy jog, or the full 20 min",
+      "detail": "5–10 min easy swim",
       "days": [
         "Thu"
       ]
