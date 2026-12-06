@@ -93,7 +93,7 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     ]
   },
   "track": {
-    "distance": "400 m",
+    "distance": "100 m",
     "rest": "60s",
     "firstWeek": "2026-12-07",
     "startRepeats": 8,
@@ -102,11 +102,11 @@ globalThis.TODAY_PLAN = /*PLAN*/{
   },
   "steady": {
     "firstWeek": "2026-12-07",
-    "startKm": 5,
-    "startMinutes": 30,
-    "addKm": 0,
-    "addMinutes": 0,
-    "endKm": 5,
+    "startKm": 1,
+    "startMinutes": 25,
+    "addKm": 0.1,
+    "addMinutes": 5,
+    "endKm": 2,
     "note": "zone 3"
   },
   "trainingDay": [
