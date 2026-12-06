@@ -103,16 +103,6 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     "maxRepeats": 13,
     "pool": true
   },
-  "steady": {
-    "firstWeek": "2026-12-07",
-    "startKm": 1,
-    "startMinutes": 30,
-    "addKm": 0.05,
-    "addMinutes": 1,
-    "endKm": 2,
-    "note": "zone 3",
-    "pool": true
-  },
   "trainingDay": [
     {
       "time": "6:00am",
@@ -265,6 +255,16 @@ globalThis.TODAY_PLAN = /*PLAN*/{
       "title": "Sleep"
     }
   ],
+  "steady": {
+    "firstWeek": "2026-12-07",
+    "startKm": 1,
+    "startMinutes": 30,
+    "addKm": 0.05,
+    "addMinutes": 1,
+    "endKm": 2,
+    "note": "zone 3",
+    "pool": true
+  },
   "mode": "swim",
   "other": {
     "week": {
