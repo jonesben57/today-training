@@ -15,7 +15,8 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     },
     "Thu": {
       "title": "Legs then 1km swim",
-      "workout": "legs"
+      "workout": "legs",
+      "steady": true
     },
     "Fri": {
       "title": "Upper then Swim 500m",
@@ -98,7 +99,8 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     "firstWeek": "2026-12-07",
     "startRepeats": 8,
     "addPerWeek": 1,
-    "maxRepeats": 13
+    "maxRepeats": 13,
+    "pool": true
   },
   "steady": {
     "firstWeek": "2026-12-07",
@@ -107,7 +109,8 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     "addKm": 0.1,
     "addMinutes": 5,
     "endKm": 2,
-    "note": "zone 3"
+    "note": "zone 3",
+    "pool": true
   },
   "trainingDay": [
     {
@@ -132,12 +135,12 @@ globalThis.TODAY_PLAN = /*PLAN*/{
     },
     {
       "time": "6:30am",
-      "title": "Track",
+      "title": "Pool laps",
       "track": true
     },
     {
       "time": "6:30am",
-      "title": "Run",
+      "title": "Swim",
       "steady": true
     },
     {
