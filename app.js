@@ -124,8 +124,10 @@ if (!PLAN) throw new Error("plan.js didn't load");
     // A swim-only day is a training day too: a Swim line on the training day that names
     // this weekday makes it one, even with no gym and no track.
     const weekday = DAY_KEYS[date.weekday];
+    // The laps' and the steady run's own lines never count as that swim, even when they
+    // are named a swim (a session set to the pool).
     const swimOnly = !today.workout && !lapDay && !steadyDay &&
-      plan.trainingDay.some((e) => /swim/i.test(e.title) && e.days && e.days.includes(weekday));
+      plan.trainingDay.some((e) => /swim/i.test(e.title) && !e.track && !e.steady && e.days && e.days.includes(weekday));
     const isRest = !today.workout && !lapDay && !steadyDay && !swimOnly;
 
     const usedIds = new Set();
@@ -173,7 +175,11 @@ if (!PLAN) throw new Error("plan.js didn't load");
         const target = steadyTarget(date.key, plan.steady);
         item.steady = target;
         item.title = `${entry.title} · ${kmText(target.meters)} km in ${clockText(target.seconds)}`;
-        item.detail = [`${clockText(target.paceSeconds)}/km`, plan.steady.note, entry.detail].filter(Boolean).join(" · ");
+        // Swum in the pool (`pool: true` on the steady block): the pace is per 100 m, not per km.
+        const pace = plan.steady.pool === true
+          ? `${clockText(target.meters > 0 ? Math.round(target.seconds / (target.meters / 100)) : 0)}/100 m`
+          : `${clockText(target.paceSeconds)}/km`;
+        item.detail = [pace, plan.steady.note, entry.detail].filter(Boolean).join(" · ");
       }
 
       items.push(item);

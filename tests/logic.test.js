@@ -39,7 +39,7 @@ for (const [date, weekday, label] of FIRST_WEEK) {
     const steadyDay = plan.steady === true && Boolean(PLAN.steady);
     const lapDay = Boolean(plan.run) && !steadyDay;
     const swimOnly = !plan.workout && !lapDay && !steadyDay &&
-      PLAN.trainingDay.some((e) => /swim/i.test(e.title) && e.days && e.days.includes(weekday));
+      PLAN.trainingDay.some((e) => /swim/i.test(e.title) && !e.track && !e.steady && e.days && e.days.includes(weekday));
     const isRest = !plan.workout && !lapDay && !steadyDay && !swimOnly;
     const timeline = (isRest ? PLAN.restDay : PLAN.trainingDay)
       .filter((e) => !e.days || e.days.includes(weekday))
@@ -295,15 +295,32 @@ test("a steady-run day shows that week's target, with no laps; a lap day is unch
   assert.equal(tue.items.some((i) => i.steady), false);
 });
 
-test("the real plan: Thursday is the steady run with this week's target, Tuesday is laps", () => {
-  const thu = dayAt("2026-12-17T12:00:00+11:00");
-  const run = thu.items.find((i) => i.steady);
-  assert.equal(run.title, "Run · 5.4 km in 31:00");
-  assert.equal(run.detail, "5:44/km · zone 2/3");
-  assert.equal(thu.items.some((i) => i.track), false);
-  const tue = dayAt("2026-12-15T12:00:00+11:00");
-  assert.ok(tue.items.find((i) => i.track), "Tuesday keeps its laps");
-  assert.equal(tue.items.some((i) => i.steady), false);
+test("a steady session set to the pool shows its pace per 100 m, and its line is never the day's swim", () => {
+  const pool = {
+    ...STEADY_PLAN,
+    week: { ...STEADY_PLAN.week, Thu: { title: "Steady swim", steady: true } },
+    steady: { firstWeek: "2026-12-07", startKm: 1, startMinutes: 25, addKm: 0.1, addMinutes: 5, endKm: 2, note: "zone 3", pool: true },
+    trainingDay: STEADY_PLAN.trainingDay.map((e) => (e.steady ? { ...e, title: "Swim" } : e)),
+  };
+  const thu = dayAt("2026-12-10T12:00:00+11:00", pool);
+  assert.equal(thu.items[0].title, "Swim · 1.0 km in 25:00");
+  assert.equal(thu.items[0].detail, "2:30/100 m · zone 3");
+  const next = dayAt("2026-12-17T12:00:00+11:00", pool);
+  assert.equal(next.items[0].title, "Swim · 1.1 km in 30:00");
+  assert.equal(next.items[0].detail, "2:44/100 m · zone 3");
+  // A day with nothing planned stays a rest day even though the steady line is named "Swim".
+  const rest = { ...pool, week: { ...pool.week, Wed: { title: "Rest" } }, trainingDay: pool.trainingDay.map((e) => (e.steady ? { ...e, days: ["Wed", "Thu"] } : e)) };
+  assert.equal(dayAt("2026-12-09T12:00:00+11:00", rest).items.some((i) => i.steady), false);
+  assert.deepEqual(dayAt("2026-12-09T12:00:00+11:00", rest).items.map((i) => i.title), dayAt("2026-12-09T12:00:00+11:00", { ...rest, trainingDay: rest.trainingDay.filter((e) => !e.steady) }).items.map((i) => i.title));
+});
+
+// The real plan is edited from Frank, so this checks only what must hold whatever it says.
+test("the real plan: a day is laps or the steady run, never both", () => {
+  for (let i = 0; i < 7; i++) {
+    const day = app.buildDay(new Date(Date.parse("2026-12-14T12:00:00+11:00") + i * 86400000), PLAN);
+    assert.ok(!(day.items.some((x) => x.track) && day.items.some((x) => x.steady)), `${day.weekday}: laps and the steady run on one day`);
+    for (const item of day.items.filter((x) => x.steady)) assert.match(item.detail, PLAN.steady.pool === true ? /^\d+:\d\d\/100 m/ : /^\d+:\d\d\/km/, `${day.weekday}: the pace`);
+  }
 });
 
 test("a steady-run day with nothing else is still a training day; without the steady block it is ignored", () => {
